@@ -1,0 +1,45 @@
+// Design tokens. No CSS output, values only.
+
+$color-bg: #0f1115;
+$color-surface: #171a21;
+$color-text: #e7e9ee;
+$color-text-muted: #9aa3b2;
+$color-accent: #00dc82;
+$color-on-accent: #07120c;
+$color-danger: #ff6b6b;
+$color-border: #262b36;
+
+$font-family-base:
+  system-ui,
+  -apple-system,
+  'Segoe UI',
+  Roboto,
+  sans-serif;
+$font-size-base: 16px;
+$line-height-base: 1.5;
+
+$space-xs: 0.25rem;
+$space-sm: 0.5rem;
+$space-md: 1rem;
+$space-lg: 2rem;
+$space-xl: 4rem;
+
+$radius-sm: 4px;
+$radius-md: 8px;
+
+$focus-ring-width: 1px;
+$focus-ring-offset: 2px;
+$focus-ring-outset: $focus-ring-width + $focus-ring-offset;
+
+$scrollbar-size: 6px;
+
+$z-sticky: 10;
+$z-tooltip: 50;
+$z-modal: 100;
+$z-nav: 200;
+
+$breakpoints: (
+  'sm': 480px,
+  'md': 768px,
+  'lg': 1200px,
+);

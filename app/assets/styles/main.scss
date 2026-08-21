@@ -1,0 +1,4 @@
+// Global layer only: reset + typography.
+// Component styles live in their own <style lang="scss" scoped> blocks.
+@use 'base/reset';
+@use 'base/typography';

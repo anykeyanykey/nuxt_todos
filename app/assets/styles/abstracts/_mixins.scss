@@ -1,0 +1,135 @@
+@use 'sass:map';
+@use 'variables' as v;
+
+/// Media query by named breakpoint from $breakpoints.
+@mixin respond-from($name) {
+  @if not map.has-key(v.$breakpoints, $name) {
+    @error "Unknown breakpoint `#{$name}`.";
+  }
+
+  @media (min-width: map.get(v.$breakpoints, $name)) {
+    @content;
+  }
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/// Finger-sized hit area on touch screens; mouse users keep the compact control.
+@mixin tap-target {
+  @media (pointer: coarse) {
+    min-height: 2.75rem;
+  }
+}
+
+/// Title + action sitting above a scrolling list, not inside it.
+@mixin list-head {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: v.$space-md;
+
+  > :first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  > :last-child {
+    flex-shrink: 0;
+  }
+}
+
+/// Pins a primary action to the thumb zone. Stays in flow on desktop.
+@mixin sticky-action-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: v.$z-sticky;
+  padding-top: v.$space-md;
+  padding-inline: v.$space-md;
+  margin-inline: calc(-1 * v.$space-md);
+  background-color: color-mix(in srgb, v.$color-bg 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid v.$color-border;
+
+  @include respond-from('md') {
+    position: static;
+    z-index: auto;
+    padding: 0;
+    margin-inline: 0;
+    background: none;
+    backdrop-filter: none;
+    border-top: none;
+  }
+}
+
+/// Visible only for keyboard users, so mouse clicks don't draw a ring.
+/// `.is-focus-visible` covers programmatic focus (modals), which does not
+/// match `:focus-visible` until the user presses Tab.
+@mixin focus-ring($color: v.$color-accent) {
+  &:focus-visible,
+  &.is-focus-visible {
+    outline: v.$focus-ring-width solid $color;
+    outline-offset: v.$focus-ring-offset;
+  }
+}
+
+/// Visible to assistive tech only. Used when a control already has a visual
+/// counterpart (e.g. a checkbox next to a textarea) but still needs a label.
+@mixin sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/// Shared chrome of interactive controls: keeps buttons and fields identical.
+@mixin control-surface {
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius-md;
+
+  @include focus-ring;
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+/// Scrollable pane: inset keeps content off the classic scrollbar.
+/// `scrollbar-gutter` does not add this gap — it only reserves the bar's own width.
+@mixin scroll-area {
+  min-height: 0;
+  overflow: auto;
+  padding-inline-end: v.$space-sm;
+}
+
+/// Narrower than the OS default; applied to every scrollable surface.
+@mixin thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: v.$color-border transparent;
+
+  &::-webkit-scrollbar {
+    width: v.$scrollbar-size;
+    height: v.$scrollbar-size;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: v.$color-border;
+    border-radius: v.$radius-md;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}

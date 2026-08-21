@@ -1,0 +1,19 @@
+@use '../abstracts' as a;
+
+body {
+  font-family: a.$font-family-base;
+  font-size: a.$font-size-base;
+  line-height: a.$line-height-base;
+  color: a.$color-text;
+  background-color: a.$color-bg;
+}
+
+a {
+  color: a.$color-accent;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+}
